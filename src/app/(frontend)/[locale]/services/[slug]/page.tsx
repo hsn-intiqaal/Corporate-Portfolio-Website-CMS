@@ -106,7 +106,7 @@ export default async function ServicePage({ params }: Props) {
             )}
           </div>
           <aside className="space-y-6">
-            <div className="rounded-2xl bg-brand-dark p-7 text-white">
+            <div className="brand-surface rounded-2xl bg-brand-dark p-7 text-white">
               <h2 className="text-xl text-white">{t.requestQuote}</h2>
               {settings.phone && (
                 <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="mt-4 flex items-center gap-2 text-white/90" dir="ltr">

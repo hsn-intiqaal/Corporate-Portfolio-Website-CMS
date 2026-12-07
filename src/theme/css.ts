@@ -39,7 +39,7 @@ const color = (v: unknown, fallback: string) => (isHexColor(v) ? v : fallback)
 
 /** Resolved brand colours (also used for the web app manifest theme colour). */
 export const resolveColors = (t: ThemeSettings | null | undefined) => {
-  const preset = colorPresets[pick(colorPresets, t?.preset, 'ocean') as ColorPreset]
+  const preset = colorPresets[pick(colorPresets, t?.preset, 'navy') as ColorPreset]
   const custom = t?.colorMode === 'custom'
   const primary = custom ? color(t?.primary, preset.primary) : preset.primary
   return {

@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import React from 'react'
 import { serverURL } from '@/lib/paths'
 import type { Media as MediaDoc } from '@/payload-types'
+import { MediaImage } from './MediaImage'
 
 type Props = {
   resource?: MediaDoc | number | string | null
@@ -16,22 +16,25 @@ type Props = {
 
 /** Responsive image from the media library (WebP/AVIF, lazy-loaded, alt text from the CMS). */
 export function Media({ resource, size, className, imgClassName, fill, priority, sizes, alt }: Props) {
-  if (!resource || typeof resource !== 'object' || !resource.url) return null
-  const variant = size ? resource.sizes?.[size] : undefined
+  if (!resource) return null
+  const media = typeof resource === 'object' ? resource : null
+  const variant = size ? media?.sizes?.[size] : undefined
   // Same-origin uploads are passed as local paths so next/image reads them without an extra HTTP hop.
-  const raw = variant?.url || resource.url
-  const src = raw.startsWith(serverURL) ? raw.slice(serverURL.length) : raw
-  const width = variant?.width || resource.width || 1200
-  const height = variant?.height || resource.height || 800
-  const isSvg = resource.mimeType === 'image/svg+xml'
-  const style =
-    resource.focalX != null && resource.focalY != null ? { objectPosition: `${resource.focalX}% ${resource.focalY}%` } : undefined
+  const raw = variant?.url || media?.url || null
+  const src = raw ? (raw.startsWith(serverURL) ? raw.slice(serverURL.length) : raw) : null
+  const width = variant?.width || media?.width || 1200
+  const height = variant?.height || media?.height || 800
+  const isSvg = media?.mimeType === 'image/svg+xml'
+  const style = media?.focalX != null && media.focalY != null ? { objectPosition: `${media.focalX}% ${media.focalY}%` } : undefined
 
   const img = (
-    <Image
+    <MediaImage
       src={src}
-      alt={alt ?? resource.alt ?? ''}
-      {...(fill ? { fill: true } : { width, height })}
+      alt={alt ?? media?.alt ?? ''}
+      width={width}
+      height={height}
+      size={size}
+      fill={fill}
       sizes={sizes ?? (fill ? '100vw' : `(max-width: 768px) 100vw, ${width}px`)}
       priority={priority}
       unoptimized={isSvg}

@@ -17,6 +17,7 @@ import { dir, isLocale, locales } from '@/i18n/config'
 import { getTexts } from '@/lib/texts'
 import { getSettings } from '@/lib/data'
 import { absoluteURL, buildParams, serverURL } from '@/lib/paths'
+import { getWhatsAppHref } from '@/lib/whatsapp'
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> }
 
@@ -72,17 +73,17 @@ export default async function LocaleLayout({ children, params }: Props) {
         </a>
         <DraftBanner t={t} />
         <Header locale={locale} />
-        <main id="main" className="flex-1">
+        <main id="main" className="site-motion flex-1">
           {children}
         </main>
         <Footer locale={locale} />
         {settings.whatsapp && settings.theme?.showWhatsAppButton !== false && (
           <a
-            href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}
+            href={getWhatsAppHref(settings.whatsapp, locale)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.whatsapp}
-            className="fixed end-5 bottom-5 z-40 flex size-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-lg transition hover:scale-105"
+            className="whatsapp-float fixed end-5 bottom-5 z-40 flex size-14 items-center justify-center rounded-full bg-[#25d366] text-white"
           >
             <Icon name="whatsapp" className="size-7" />
           </a>

@@ -1,5 +1,6 @@
 import type { Tab } from 'payload'
 import { vmsg } from '@/fields/messages'
+import { isServiceAreaCollection, SERVICE_AREAS_ERROR_AR, SERVICE_AREAS_ERROR_EN } from '@/lib/service-areas'
 
 export const contactTab: Tab = {
   label: 'Contact',
@@ -26,6 +27,21 @@ export const contactTab: Tab = {
           'Paste a Google Maps embed URL (https://www.google.com/maps/embed?...)',
           'الصق رابط تضمين خرائط جوجل (https://www.google.com/maps/embed?...)',
         ),
+    },
+    {
+      name: 'serviceAreas',
+      type: 'json',
+      label: { en: 'Areas we serve', ar: 'مناطق العمل' },
+      defaultValue: { type: 'FeatureCollection', features: [] },
+      validate: (value: unknown, options: unknown) =>
+        value == null || isServiceAreaCollection(value) || vmsg(options, SERVICE_AREAS_ERROR_EN, SERVICE_AREAS_ERROR_AR),
+      admin: {
+        description: {
+          en: 'Draw and save the service boundaries. The map appears on the homepage, contact page and footer.',
+          ar: 'ارسم حدود نطاقات العمل واحفظها. ستظهر الخريطة في الرئيسية وصفحة التواصل والفوتر.',
+        },
+        components: { Field: '@/components/admin/ServiceAreaEditor#ServiceAreaEditor' },
+      },
     },
     {
       name: 'social',

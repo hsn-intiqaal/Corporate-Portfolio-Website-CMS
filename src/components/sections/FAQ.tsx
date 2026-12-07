@@ -8,7 +8,7 @@ export function FAQ({ block }: { block: FAQBlock }) {
   const items = block.items ?? []
   return (
     <Section settings={block.settings}>
-      <div className="container-site max-w-4xl">
+      <div className="container-site">
         <SectionHeading title={block.title} intro={block.intro} center />
         <div className="divide-y divide-line overflow-hidden rounded-2xl bg-white text-ink ring-1 ring-line">
           {items.map((item) => (

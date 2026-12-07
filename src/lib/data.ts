@@ -4,7 +4,7 @@ import { permanentRedirect, redirect } from 'next/navigation'
 import { cache } from 'react'
 import type { Where } from 'payload'
 import { otherLocale, type Locale } from '@/i18n/config'
-import type { Article, ArticleCategory, Footer, Header, Page, Project, ProjectCategory, Service, Setting } from '@/payload-types'
+import type { Article, ArticleCategory, Footer, Header, Material, Page, Project, ProjectCategory, Service, Setting } from '@/payload-types'
 import { docPath } from './paths'
 import { getPayloadClient } from './payload'
 
@@ -251,6 +251,22 @@ export const getProjects = cache(
     return translatedOnly('projects', res.docs as Project[], locale)
   },
 )
+
+/** Published, non-archived stone and marble catalog items. */
+export const getMaterials = cache(async (locale: Locale): Promise<Material[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'materials',
+    where: visible,
+    sort: '_order',
+    limit: 100,
+    depth: 1,
+    locale,
+    fallbackLocale: otherLocale(locale),
+    ...(await queryOpts()),
+  })
+  return res.docs as Material[]
+})
 
 export const getCategories = cache(async (locale: Locale): Promise<ProjectCategory[]> => {
   const payload = await getPayloadClient()

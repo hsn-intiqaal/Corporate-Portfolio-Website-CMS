@@ -1,7 +1,7 @@
 import 'server-only'
 import { locales } from '@/i18n/config'
 import { buildUrlset, latest, type SitemapEntry } from '@/seo/sitemap'
-import { getAllSlugs, getArticleCategories } from './data'
+import { getAllSlugs, getArticleCategories, getMaterials } from './data'
 import { absoluteURL, docPath, type LinkableCollection } from './paths'
 
 export const SITEMAP_TYPES = ['pages', 'services', 'projects', 'articles'] as const
@@ -27,17 +27,19 @@ export async function sitemapEntries(type: SitemapType): Promise<{ entries: Site
 
   if (type === 'pages') {
     // Listing pages that are not CMS pages themselves.
-    const [services, projects, articles, categories] = await Promise.all([
+    const [services, projects, articles, categories, materials] = await Promise.all([
       getAllSlugs('services'),
       getAllSlugs('projects'),
       getAllSlugs('articles'),
       getArticleCategories('ar'),
+      getMaterials('en'),
     ])
     const own = new Set(docs.map((d) => d.slug))
     const listing = (slug: string, path: string, updated?: string) => (own.has(slug) ? [] : bothLanguages((l) => `/${l}${path}`, updated))
     entries.push(
       ...listing('services', '/services', latest(services.map((s) => s.updatedAt))),
       ...listing('projects', '/projects', latest(projects.map((s) => s.updatedAt))),
+      ...listing('materials', '/materials', latest(materials.map((m) => m.updatedAt))),
       ...listing('blog', '/blog', latest(articles.map((s) => s.updatedAt))),
       ...categories.flatMap((c) => bothLanguages((l) => `/${l}/blog/category/${c.slug}`, c.updatedAt)),
     )

@@ -37,7 +37,7 @@ export function ConsentAnalytics({ gaId, text, accept, decline }: { gaId?: strin
         <div
           role="dialog"
           aria-live="polite"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl bg-dark p-5 text-sm text-white shadow-2xl sm:flex-row sm:items-center"
+          className="brand-surface fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl bg-dark p-5 text-sm text-white shadow-2xl sm:flex-row sm:items-center"
         >
           <p className="flex-1">{text}</p>
           <div className="flex gap-2">

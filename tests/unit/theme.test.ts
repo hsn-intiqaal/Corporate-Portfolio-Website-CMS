@@ -27,9 +27,14 @@ describe('colour helpers', () => {
 })
 
 describe('theme CSS', () => {
-  it('uses the preset palette by default', () => {
+  it('uses the company black-and-gold palette by default', () => {
     expect(resolveColors({ colorMode: 'preset', preset: 'teal' }).primary).toBe('#0f766e')
-    expect(resolveColors(null).primary).toBe('#0b5ea8')
+    const brand = resolveColors(null)
+    expect(brand.primary).toBe('#171615')
+    expect(brand.primaryDark).toBe('#0b0a09')
+    expect(brand.accent).toBe('#8b734b')
+    expect(contrastRatio('#ffffff', brand.primary)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio('#ffffff', brand.accent)).toBeGreaterThanOrEqual(4.5)
   })
   it('applies custom colours and derives the dark shade when empty', () => {
     const c = resolveColors({ colorMode: 'custom', primary: '#336699' })
@@ -37,7 +42,7 @@ describe('theme CSS', () => {
     expect(c.primaryDark).toBe(darken('#336699', 0.32))
   })
   it('ignores invalid custom values', () => {
-    expect(resolveColors({ colorMode: 'custom', primary: 'red;}body{display:none' }).primary).toBe('#0b5ea8')
+    expect(resolveColors({ colorMode: 'custom', primary: 'red;}body{display:none' }).primary).toBe('#171615')
   })
   it('maps fonts, size, radius and button shape to CSS variables', () => {
     const css = buildThemeCss(

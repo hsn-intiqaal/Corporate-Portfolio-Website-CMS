@@ -207,7 +207,7 @@ export default async function ArticlePage({ params }: Props) {
               </nav>
             )}
             {services.length > 0 && (
-              <div className="rounded-2xl bg-brand-dark p-5 text-white">
+              <div className="brand-surface rounded-2xl bg-brand-dark p-5 text-white">
                 <p className="mb-3 font-semibold">{t.services}</p>
                 <ul className="space-y-1.5 text-sm">
                   {services.map((s) =>

@@ -30,6 +30,8 @@ export const ar: Translations = {
   Project: 'مشروع',
   'Project categories': 'تصنيفات المشاريع',
   'Project category': 'تصنيف مشاريع',
+  Materials: 'الخامات',
+  Material: 'خامة',
   Media: 'مكتبة الوسائط',
   'Downloadable documents': 'الملفات القابلة للتحميل',
   'Downloadable document': 'ملف قابل للتحميل',
@@ -47,6 +49,8 @@ export const ar: Translations = {
   'Home, About, Contact, Request a quotation, legal and custom pages. The page with slug "home" is the homepage.':
     'الرئيسية ومن نحن وتواصل معنا وطلب عرض السعر والصفحات القانونية والصفحات المخصصة. الصفحة ذات الرابط "home" هي الصفحة الرئيسية.',
   'Drag rows to set the display order on the website.': 'اسحب الصفوف لتحديد ترتيب العرض في الموقع.',
+  'Manage the marble, natural stone and granite catalog shown on the website.':
+    'إدارة كتالوج الرخام والحجر الطبيعي والجرانيت المعروض على الموقع.',
   'Blog / news articles. Published articles appear at /ar/blog and /en/blog, in the sitemap and in the RSS feed.':
     'مقالات المدونة والأخبار. المقالات المنشورة تظهر في ‎/ar/blog و ‎/en/blog وفي خريطة الموقع وخلاصة RSS.',
   'Logins, publishing, deletions, user and settings changes. Read-only.':
@@ -73,6 +77,7 @@ export const ar: Translations = {
   Linkedin: 'لينكدإن',
   Featured: 'مميز',
   'Show in "featured" sections on the homepage.': 'يظهر في الأقسام "المميزة" في الصفحة الرئيسية.',
+  'Include in the homepage carousel and other featured sections.': 'يظهر في شريط الصفحة الرئيسية والأقسام المميزة.',
   'Hidden / archived': 'مخفي / مؤرشف',
   'Hidden items are removed from the website and sitemap but kept here.':
     'العناصر المخفية تُزال من الموقع وخريطة الموقع لكنها تبقى محفوظة هنا.',
@@ -94,7 +99,12 @@ export const ar: Translations = {
   Layout: 'التخطيط',
   'Key benefits': 'أهم المزايا',
   Text: 'النص',
+  Category: 'الفئة',
   Categories: 'التصنيفات',
+  Marble: 'رخام',
+  'Natural stone': 'حجر طبيعي',
+  Granite: 'جرانيت',
+  'Material sample image shown on the catalog page.': 'صورة عينة الخامة التي تظهر في صفحة الكتالوج.',
   Location: 'الموقع',
   Client: 'العميل',
   'Completed At': 'تاريخ الإنجاز',
@@ -383,7 +393,7 @@ export const ar: Translations = {
   Preset: 'المجموعة',
   'Ocean blue': 'أزرق محيطي',
   Teal: 'أخضر مزرق',
-  'Navy & gold': 'كحلي وذهبي',
+  'Black & gold': 'أسود وذهبي',
   Emerald: 'زمردي',
   'Graphite & orange': 'رمادي داكن وبرتقالي',
   Burgundy: 'عنابي',

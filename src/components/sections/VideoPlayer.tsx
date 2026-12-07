@@ -15,7 +15,7 @@ export function VideoPlayer({
 }) {
   const [playing, setPlaying] = useState(false)
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl bg-dark shadow-lg">
+    <div className="brand-surface relative aspect-video overflow-hidden rounded-2xl bg-dark shadow-lg">
       {playing ? (
         <iframe
           src={`${embedUrl}${embedUrl.includes('?') ? '&' : '?'}autoplay=1`}

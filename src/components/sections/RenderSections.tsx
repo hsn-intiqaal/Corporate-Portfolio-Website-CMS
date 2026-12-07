@@ -25,11 +25,12 @@ type Props = {
   sections?: Page['layout']
   locale: Locale
   numerals: NumeralStyle
+  homeWhatsApp?: string | null
   /** True when the first section should carry the page's <h1>. */
   firstIsPageHeading?: boolean
 }
 
-export function RenderSections({ sections, locale, numerals, firstIsPageHeading = true }: Props) {
+export function RenderSections({ sections, locale, numerals, homeWhatsApp, firstIsPageHeading = true }: Props) {
   const visible = (sections ?? []).filter((s) => !s.settings?.hidden)
   return (
     <>
@@ -37,7 +38,15 @@ export function RenderSections({ sections, locale, numerals, firstIsPageHeading 
         const key = block.id ?? `${block.blockType}-${index}`
         switch (block.blockType) {
           case 'hero':
-            return <Hero key={key} block={block} locale={locale} first={firstIsPageHeading && index === 0} />
+            return (
+              <Hero
+                key={key}
+                block={block}
+                locale={locale}
+                first={firstIsPageHeading && index === 0}
+                whatsapp={index === 0 ? homeWhatsApp : undefined}
+              />
+            )
           case 'textImage':
             return <TextImage key={key} block={block} locale={locale} />
           case 'serviceCards':

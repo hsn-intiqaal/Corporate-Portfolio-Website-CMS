@@ -8,6 +8,8 @@ import { isLocale, locales } from '@/i18n/config'
 import { getTexts } from '@/lib/texts'
 import { followRedirect, getAllSlugs, getPage, getSettings } from '@/lib/data'
 import { buildMetadata } from '@/lib/seo'
+import { ServiceAreaSection } from '@/components/site/ServiceAreas'
+import { getServiceAreaCollection } from '@/lib/service-areas'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -40,7 +42,13 @@ export default async function Page({ params }: Props) {
   const settings = await getSettings(locale)
   const t = await getTexts(locale)
   const sections = res.doc.layout ?? []
+  const serviceAreas = slug === 'about' || slug === 'contact' ? getServiceAreaCollection(settings.serviceAreas) : null
+  const hasContactMap = sections.some((section) => section.blockType === 'contact' && section.showMap)
   const startsWithHero = sections.find((s) => !s.settings?.hidden)?.blockType === 'hero'
+  const showAboutMap = slug === 'about' && Boolean(serviceAreas?.features.length) && !hasContactMap
+  const aboutCtaIndex = showAboutMap ? sections.findIndex((section) => section.blockType === 'cta') : -1
+  const sectionsBeforeMap = aboutCtaIndex >= 0 ? sections.slice(0, aboutCtaIndex) : sections
+  const sectionsAfterMap = aboutCtaIndex >= 0 ? sections.slice(aboutCtaIndex) : []
   return (
     <>
       <TranslationNotice show={res.fallbackUsed} t={t} />
@@ -54,11 +62,33 @@ export default async function Page({ params }: Props) {
         />
       )}
       <RenderSections
-        sections={sections}
+        sections={showAboutMap && aboutCtaIndex >= 0 ? sectionsBeforeMap : sections}
         locale={locale}
         numerals={settings.arabicNumerals ?? 'western'}
         firstIsPageHeading={startsWithHero}
       />
+      {showAboutMap && serviceAreas?.features.length ? (
+        <ServiceAreaSection
+          value={serviceAreas}
+          title={t.serviceAreasTitle}
+          intro={t.serviceAreasIntro}
+          loadingText={t.mapLoading}
+          errorText={t.mapLoadError}
+          settings={{ spacing: 'compact' }}
+        />
+      ) : null}
+      {aboutCtaIndex >= 0 ? (
+        <RenderSections sections={sectionsAfterMap} locale={locale} numerals={settings.arabicNumerals ?? 'western'} />
+      ) : null}
+      {slug === 'contact' && !hasContactMap && serviceAreas?.features.length ? (
+        <ServiceAreaSection
+          value={serviceAreas}
+          title={t.serviceAreasTitle}
+          intro={t.serviceAreasIntro}
+          loadingText={t.mapLoading}
+          errorText={t.mapLoadError}
+        />
+      ) : null}
     </>
   )
 }

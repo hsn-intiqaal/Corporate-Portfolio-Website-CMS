@@ -29,6 +29,7 @@ import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c08
 import { LeadsExportButton as LeadsExportButton_4dae63d6cd2be49e2eb49e672f3e2107 } from '@/components/admin/LeadsExportButton'
 import { SubscribersExportButton as SubscribersExportButton_97173ee59d81319c51eff7eacdb2cca5 } from '@/components/admin/SubscribersExportButton'
 import { ColorPicker as ColorPicker_818c03bd2d1805855e4e5373b5a37a82 } from '@/components/admin/ColorPicker'
+import { ServiceAreaEditor as ServiceAreaEditor_2509d73b1913e801c6c6934a06a4a843 } from '@/components/admin/ServiceAreaEditor'
 import { Icon as Icon_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
 import { Logo as Logo_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
 import { LanguageToggle as LanguageToggle_7f7c239c0fbbd6adc7315c1cf797ad34 } from '@/components/admin/LanguageToggle'
@@ -69,6 +70,7 @@ export const importMap = {
   "@/components/admin/LeadsExportButton#LeadsExportButton": LeadsExportButton_4dae63d6cd2be49e2eb49e672f3e2107,
   "@/components/admin/SubscribersExportButton#SubscribersExportButton": SubscribersExportButton_97173ee59d81319c51eff7eacdb2cca5,
   "@/components/admin/ColorPicker#ColorPicker": ColorPicker_818c03bd2d1805855e4e5373b5a37a82,
+  "@/components/admin/ServiceAreaEditor#ServiceAreaEditor": ServiceAreaEditor_2509d73b1913e801c6c6934a06a4a843,
   "@/components/admin/Brand#Icon": Icon_066c562e10ad4e70ff0de1a39f9b91f6,
   "@/components/admin/Brand#Logo": Logo_066c562e10ad4e70ff0de1a39f9b91f6,
   "@/components/admin/LanguageToggle#LanguageToggle": LanguageToggle_7f7c239c0fbbd6adc7315c1cf797ad34,

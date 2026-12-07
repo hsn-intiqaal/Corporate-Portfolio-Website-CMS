@@ -1,6 +1,7 @@
 /** Helpers for writing bilingual seed data: t('عربي', 'English') values are split per locale on save. */
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import type { CollectionSlug, GlobalSlug, Payload } from 'payload'
-import { placeholderImage } from './images'
 
 export type Bi = { __bi: true; ar: unknown; en: unknown }
 export const t = (ar: unknown, en: unknown): Bi => ({ __bi: true, ar, en })
@@ -29,6 +30,33 @@ export const withIds = (data: unknown, saved: unknown): unknown => {
 
 export const ctx = { disableRevalidate: true, skipAudit: true }
 
+export type LiyanImage =
+  | 'logo.png'
+  | 'palace.jpg'
+  | 'contracting.jpg'
+  | 'marble.jpg'
+  | 'hospitality.jpg'
+  | `projects/${string}.jpg`
+  | `materials/${string}.jpg`
+
+export async function uploadLiyanImage(payload: Payload, fileName: LiyanImage, alt: Bi) {
+  const data = await readFile(path.join(process.cwd(), 'public', 'images', 'liyan', fileName))
+  const media = await payload.create({
+    collection: 'media',
+    data: { alt: alt.ar as string },
+    file: {
+      data,
+      mimetype: fileName.endsWith('.png') ? 'image/png' : 'image/jpeg',
+      name: path.basename(fileName),
+      size: data.length,
+    },
+    locale: 'ar',
+    context: ctx,
+  })
+  await payload.update({ collection: 'media', id: media.id, data: { alt: alt.en as string }, locale: 'en', context: ctx })
+  return media.id
+}
+
 export async function createBi(
   payload: Payload,
   collection: CollectionSlug,
@@ -45,19 +73,6 @@ export async function updateGlobalBi(payload: Payload, slug: GlobalSlug, data: R
   await payload.updateGlobal({ slug, data: resolve(data, 'ar') as never, locale: 'ar', context: ctx })
   const saved = await payload.findGlobal({ slug, locale: 'ar', depth: 0, context: ctx })
   await payload.updateGlobal({ slug, data: withIds(resolve(data, 'en'), saved) as never, locale: 'en', context: ctx })
-}
-
-export async function uploadImage(payload: Payload, seed: number, alt: Bi, w = 1600, hgt = 1000) {
-  const data = await placeholderImage(seed, w, hgt)
-  const media = await payload.create({
-    collection: 'media',
-    data: { alt: alt.ar as string },
-    file: { data, mimetype: 'image/jpeg', name: `placeholder-${seed}.jpg`, size: data.length },
-    locale: 'ar',
-    context: ctx,
-  })
-  await payload.update({ collection: 'media', id: media.id, data: { alt: alt.en as string }, locale: 'en', context: ctx })
-  return media.id
 }
 
 export const settings = (extra: Record<string, unknown> = {}) => ({ hidden: false, background: 'white', spacing: 'normal', ...extra })

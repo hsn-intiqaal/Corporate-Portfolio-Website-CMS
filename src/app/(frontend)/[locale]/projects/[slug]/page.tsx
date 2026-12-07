@@ -8,12 +8,13 @@ import { JsonLd } from '@/components/site/JsonLd'
 import { Media } from '@/components/site/Media'
 import { TranslationNotice } from '@/components/site/Notices'
 import { PageHeader } from '@/components/site/PageHeader'
+import { PhotoLightbox } from '@/components/site/PhotoLightbox'
 import { RichText } from '@/components/site/RichText'
 import { isLocale, locales } from '@/i18n/config'
 import { getTexts } from '@/lib/texts'
 import { followRedirect, getAllSlugs, getProject, getSettings } from '@/lib/data'
 import { formatMonthYear } from '@/lib/format'
-import { absoluteURL, docPath } from '@/lib/paths'
+import { absoluteURL, docPath, serverURL } from '@/lib/paths'
 import { buildMetadata } from '@/lib/seo'
 import type { Media as MediaDoc } from '@/payload-types'
 
@@ -59,6 +60,23 @@ export default async function ProjectPage({ params }: Props) {
   const numerals = settings.arabicNumerals ?? 'western'
   const path = docPath('projects', project.slug, locale)
   const gallery = (project.gallery ?? []).filter((m): m is MediaDoc => typeof m === 'object' && m !== null)
+  const galleryImages = gallery.map((image) => {
+    const card = image.sizes?.card
+    const large = image.sizes?.large
+    const localize = (url?: string | null) => (url ? (url.startsWith(serverURL) ? url.slice(serverURL.length) : url) : null)
+    return {
+      src: localize(large?.url || image.url),
+      thumbnailSrc: localize(card?.url || image.url),
+      alt: image.alt ?? '',
+      width: large?.width || image.width || 1200,
+      height: large?.height || image.height || 800,
+      thumbnailWidth: card?.width || image.width || 800,
+      thumbnailHeight: card?.height || image.height || 600,
+      focalX: image.focalX,
+      focalY: image.focalY,
+      unoptimized: image.mimeType === 'image/svg+xml',
+    }
+  })
   const categories = (project.categories ?? []).filter((c) => typeof c === 'object')
   const services = (project.services ?? []).filter((s) => typeof s === 'object')
 
@@ -96,25 +114,11 @@ export default async function ProjectPage({ params }: Props) {
             {gallery.length > 0 && (
               <div className="mt-12">
                 <h2 className="mb-6 text-2xl">{t.gallery}</h2>
-                <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
-                  {gallery.map((img) => (
-                    <li key={img.id}>
-                      <a
-                        href={img.sizes?.large?.url || img.url || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block overflow-hidden rounded-xl"
-                      >
-                        <Media
-                          resource={img}
-                          size="card"
-                          imgClassName="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105"
-                          sizes="(max-width: 768px) 50vw, 25vw"
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <PhotoLightbox
+                  images={galleryImages}
+                  labels={{ gallery: t.gallery, previous: t.previous, next: t.next, close: t.close }}
+                  locale={locale}
+                />
               </div>
             )}
           </div>

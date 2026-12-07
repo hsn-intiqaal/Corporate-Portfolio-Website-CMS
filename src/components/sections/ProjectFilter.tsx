@@ -30,14 +30,14 @@ export function ProjectFilter({ categories, itemCategories, allLabel, emptyLabel
   return (
     <>
       {categories.length > 0 && (
-        <div role="group" className="mb-10 flex flex-wrap gap-2">
+        <div role="group" className="mb-10 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {[{ slug: '', title: allLabel }, ...categories].map((c) => (
             <button
               key={c.slug || 'all'}
               type="button"
               aria-pressed={active === c.slug}
               onClick={() => select(c.slug)}
-              className={`rounded-full px-4 py-2 text-sm font-medium ring-1 transition ${active === c.slug ? 'bg-brand text-white ring-brand' : 'bg-white text-ink ring-line hover:ring-brand'}`}
+              className={`flex min-h-11 items-center justify-center rounded-full px-3 py-2 text-center text-sm font-medium leading-tight ring-1 transition sm:px-4 ${active === c.slug ? 'bg-brand text-white ring-brand' : 'bg-white text-ink ring-line hover:ring-brand'}`}
             >
               {c.title}
             </button>
@@ -45,7 +45,7 @@ export function ProjectFilter({ categories, itemCategories, allLabel, emptyLabel
         </div>
       )}
       {visible.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{visible}</div>
+        <div className="project-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{visible}</div>
       ) : (
         <p className="py-10 text-center text-muted">{emptyLabel}</p>
       )}

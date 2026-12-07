@@ -34,22 +34,36 @@ Administration → Branding & settings → **Design**:
 newsletter wording, 404 page. Switch the locale at the top to edit Arabic or English. A field left empty uses the
 default text shown as its label. Keep `{placeholders}` such as `{n}` when editing.
 
+## Service-area map
+
+Open **Administration → Branding & settings → Contact** and draw each service boundary with the polygon tool on
+**Areas we serve**. Finish each shape by closing the polygon; use the edit and delete tools to adjust it, then save
+the settings. The map appears on the homepage, contact page and in the footer. No areas are shown until boundaries
+are added. OpenStreetMap tiles and attribution are used for the map.
+
 ## Common tasks
 
-| Task                               | Where                                                                                                                                                                                                                 |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Edit the homepage                  | Pages → **Home**                                                                                                                                                                                                      |
-| Add a service                      | Services → **Create new**; drag rows in the list to set the display order                                                                                                                                             |
-| Add a project                      | Projects → **Create new**; set categories, location and completion date in the sidebar                                                                                                                                |
-| Upload images                      | Media → **Create new**. **Alt text is required** (describe the image for screen readers and Google)                                                                                                                   |
-| Change menus                       | Navigation → Header menu / Footer                                                                                                                                                                                     |
-| Change phone, email, logo, colours | Administration → Branding & settings (administrators)                                                                                                                                                                 |
-| Write an article                   | Articles → **Create new**: title, summary, cover image, content (use _Heading 2/3_ so the table of contents is built automatically), category, author and tags in the sidebar. Publishing sets the date automatically |
-| Add a brochure / company profile   | Downloadable documents → upload the PDF, then add a **Download brochure** section to any page                                                                                                                         |
-| Newsletter list                    | Leads → Newsletter subscribers (administrators) → **Export confirmed subscribers (CSV)** and import it into your email tool                                                                                           |
-| Live chat, tag manager, pixels     | Branding & settings → Integrations → Third-party scripts (administrators)                                                                                                                                             |
-| Connect a CRM                      | Branding & settings → Integrations → webhook URL and secret (administrators)                                                                                                                                          |
-| Handle enquiries                   | Leads (administrators): set the status to _In progress_ or _Closed_ and add notes. Use **Export CSV** for Excel                                                                                                       |
+| Task                               | Where                                                                                                                                                                                                                                                                         |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edit the homepage                  | Pages → **Home**                                                                                                                                                                                                                                                              |
+| Add a service                      | Services → **Create new**; drag rows in the list to set the display order                                                                                                                                                                                                     |
+| Add a project                      | Projects → **Create new**; set categories, location and completion date in the sidebar                                                                                                                                                                                        |
+| Choose homepage carousel slides    | Publish a project or article and enable **Featured** in its sidebar. Featured items with cover images cycle on the homepage; use the arrows or dots to revisit a slide. Turn **Featured** off to remove it. The fixed company name and tagline come from Branding & settings. |
+| Add a stone or marble sample       | Materials → **Create new**; enter both language names, choose a collection and upload a sample image                                                                                                                                                                          |
+| Upload images                      | Media → **Create new**. **Alt text is required** (describe the image for screen readers and Google)                                                                                                                                                                           |
+| Change menus                       | Navigation → Header menu / Footer                                                                                                                                                                                                                                             |
+| Change phone, email, logo, colours | Administration → Branding & settings (administrators)                                                                                                                                                                                                                         |
+| Write an article                   | Articles → **Create new**: title, summary, cover image, content (use _Heading 2/3_ so the table of contents is built automatically), category, author and tags in the sidebar. Publishing sets the date automatically                                                         |
+| Add a brochure / company profile   | Downloadable documents → upload the PDF, then add a **Download brochure** section to any page                                                                                                                                                                                 |
+| Newsletter list                    | Leads → Newsletter subscribers (administrators) → **Export confirmed subscribers (CSV)** and import it into your email tool                                                                                                                                                   |
+| Live chat, tag manager, pixels     | Branding & settings → Integrations → Third-party scripts (administrators)                                                                                                                                                                                                     |
+| Connect a CRM                      | Branding & settings → Integrations → webhook URL and secret (administrators)                                                                                                                                                                                                  |
+| Handle enquiries                   | Leads (administrators): set the status to _In progress_ or _Closed_ and add notes. Use **Export CSV** for Excel                                                                                                                                                               |
+
+The Materials collection controls the public catalog at `/en/materials` and `/ar/materials`.
+Publish each item to show it on the site; drafts and archived items stay in the dashboard only.
+The shared Drive construction photos are available as an unpublished project draft. Confirm the project name, client,
+location and completion status before publishing it.
 
 ## Building a page from sections
 

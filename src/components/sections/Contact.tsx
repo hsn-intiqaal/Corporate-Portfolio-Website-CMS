@@ -3,13 +3,17 @@ import type { ContactBlock } from '@/payload-types'
 import type { Locale } from '@/i18n/config'
 import { getTexts } from '@/lib/texts'
 import { getServices, getSettings } from '@/lib/data'
+import { getWhatsAppHref } from '@/lib/whatsapp'
 import { LeadForm } from '../forms/LeadForm'
 import { Icon } from '../site/Icon'
 import { Section, SectionHeading } from '../site/Section'
+import { ServiceAreaMap } from '../site/ServiceAreaMap'
+import { getServiceAreaCollection } from '@/lib/service-areas'
 
 export async function Contact({ block, locale }: { block: ContactBlock; locale: Locale }) {
   const [settings, services] = await Promise.all([getSettings(locale), block.form === 'quote' ? getServices(locale) : Promise.resolve([])])
   const t = await getTexts(locale)
+  const serviceAreas = getServiceAreaCollection(settings.serviceAreas)
   const hasForm = block.form && block.form !== 'none'
   const details = [
     settings.phone && { icon: 'phone', label: t.phone, value: settings.phone, href: `tel:${settings.phone.replace(/\s/g, '')}`, ltr: true },
@@ -17,7 +21,7 @@ export async function Contact({ block, locale }: { block: ContactBlock; locale: 
       icon: 'whatsapp',
       label: t.whatsapp,
       value: `+${settings.whatsapp.replace(/\D/g, '')}`,
-      href: `https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`,
+      href: getWhatsAppHref(settings.whatsapp, locale),
       ltr: true,
     },
     settings.email && { icon: 'mail', label: t.email, value: settings.email, href: `mailto:${settings.email}` },
@@ -56,7 +60,7 @@ export async function Contact({ block, locale }: { block: ContactBlock; locale: 
                         <a
                           href={d.href}
                           dir={d.ltr ? 'ltr' : undefined}
-                          className="font-semibold hover:text-brand"
+                          className={`font-semibold hover:text-brand ${d.icon === 'whatsapp' ? 'contact-whatsapp' : ''}`}
                           target={d.href.startsWith('http') ? '_blank' : undefined}
                           rel="noopener noreferrer"
                         >
@@ -69,19 +73,24 @@ export async function Contact({ block, locale }: { block: ContactBlock; locale: 
                   </li>
                 ))}
               </ul>
-              {block.showMap && settings.mapEmbedUrl && (
-                <iframe
-                  src={settings.mapEmbedUrl}
-                  title={t.address}
-                  className="aspect-[4/3] w-full rounded-2xl border-0 ring-1 ring-line"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              )}
             </div>
           )}
         </div>
+        {block.showMap && serviceAreas?.features.length ? (
+          <div className="mt-12">
+            <SectionHeading title={t.serviceAreasTitle} intro={t.serviceAreasIntro} />
+            <ServiceAreaMap areas={serviceAreas} title={t.serviceAreasTitle} loadingText={t.mapLoading} errorText={t.mapLoadError} />
+          </div>
+        ) : block.showMap && settings.mapEmbedUrl ? (
+          <iframe
+            src={settings.mapEmbedUrl}
+            title={t.address}
+            className="mt-12 block aspect-[4/3] w-full rounded-2xl border-0 ring-1 ring-line"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        ) : null}
       </div>
     </Section>
   )

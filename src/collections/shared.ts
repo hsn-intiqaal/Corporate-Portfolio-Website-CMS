@@ -29,5 +29,5 @@ export const featuredField = {
   name: 'featured',
   type: 'checkbox',
   defaultValue: false,
-  admin: { position: 'sidebar', description: 'Show in "featured" sections on the homepage.' },
+  admin: { position: 'sidebar', description: 'Include in the homepage carousel and other featured sections.' },
 } as const
