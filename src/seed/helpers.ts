@@ -31,13 +31,7 @@ export const withIds = (data: unknown, saved: unknown): unknown => {
 export const ctx = { disableRevalidate: true, skipAudit: true }
 
 export type LiyanImage =
-  | 'logo.png'
-  | 'palace.jpg'
-  | 'contracting.jpg'
-  | 'marble.jpg'
-  | 'hospitality.jpg'
-  | `projects/${string}.jpg`
-  | `materials/${string}.jpg`
+  'logo.png' | 'palace.jpg' | 'contracting.jpg' | 'marble.jpg' | 'hospitality.jpg' | `projects/${string}.jpg` | `materials/${string}.jpg`
 
 export async function uploadLiyanImage(payload: Payload, fileName: LiyanImage, alt: Bi) {
   const data = await readFile(path.join(process.cwd(), 'public', 'images', 'liyan', fileName))

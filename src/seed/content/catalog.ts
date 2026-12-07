@@ -153,12 +153,7 @@ export const brochureProjectDefs = [
     en: 'Duhail Villa',
     category: 'palaces-villas',
     excerpt: t('مشروع سكني وارد في ملف أعمال ليان للمباني.', 'A residential project featured in Liyan Building’s portfolio.'),
-    files: [
-      'projects/duhail-villa-01.jpg',
-      'projects/duhail-villa-02.jpg',
-      'projects/duhail-villa-03.jpg',
-      'projects/duhail-villa-04.jpg',
-    ],
+    files: ['projects/duhail-villa-01.jpg', 'projects/duhail-villa-02.jpg', 'projects/duhail-villa-03.jpg', 'projects/duhail-villa-04.jpg'],
   },
   {
     slug: 'al-wakra-building',

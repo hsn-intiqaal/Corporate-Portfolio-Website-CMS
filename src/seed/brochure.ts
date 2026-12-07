@@ -75,10 +75,12 @@ async function ensureProjectCategories(payload: Payload) {
       depth: 0,
       overrideAccess: true,
     })
-    const saved = existing.docs[0] ?? (await createBi(payload, 'project-categories', {
-      slug: category.slug,
-      title: t(category.ar, category.en),
-    }))
+    const saved =
+      existing.docs[0] ??
+      (await createBi(payload, 'project-categories', {
+        slug: category.slug,
+        title: t(category.ar, category.en),
+      }))
     ids.set(category.slug, Number(saved.id))
   }
   return ids
@@ -177,9 +179,7 @@ async function addMaterialsNavigation(payload: Payload) {
     payload.findGlobal({ slug: 'footer', locale: 'en', depth: 0, overrideAccess: true }),
   ])
   const hasFooterLink = (columns: typeof footerAr.columns) =>
-    (columns ?? []).some((column) =>
-      (column.links ?? []).some((item) => item.link?.type === 'custom' && item.link.url === '/materials'),
-    )
+    (columns ?? []).some((column) => (column.links ?? []).some((item) => item.link?.type === 'custom' && item.link.url === '/materials'))
 
   if (!hasFooterLink(footerAr.columns) && !hasFooterLink(footerEn.columns)) {
     const arColumns = [...(footerAr.columns ?? [])]

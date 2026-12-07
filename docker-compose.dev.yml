@@ -26,7 +26,7 @@ services:
       - media-data:/app/media
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - '3000:3000'
     env_file: .env
     environment:
       DATABASE_URL: postgres://cms:${POSTGRES_PASSWORD:-cms}@db:5432/cms

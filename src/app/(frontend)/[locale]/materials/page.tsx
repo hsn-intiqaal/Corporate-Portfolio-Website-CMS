@@ -37,7 +37,14 @@ export default async function MaterialsPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader title={t.materials} intro={t.materialsIntro} crumbs={[{ name: t.home, path: `/${locale}` }, { name: t.materials, path: `/${locale}/materials` }]} />
+      <PageHeader
+        title={t.materials}
+        intro={t.materialsIntro}
+        crumbs={[
+          { name: t.home, path: `/${locale}` },
+          { name: t.materials, path: `/${locale}/materials` },
+        ]}
+      />
       {groups.map(({ key, title }) => {
         const items = materials.filter((material) => material.category === key)
         if (items.length === 0) return null
