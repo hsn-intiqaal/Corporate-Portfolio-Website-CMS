@@ -10,7 +10,7 @@
   },
   "packageManager": "pnpm@10.28.0",
   "scripts": {
-    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev --webpack",
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "lint": "eslint .",
@@ -40,6 +40,8 @@
     "@payloadcms/ui": "3.90.2",
     "cross-env": "7.0.3",
     "graphql": "16.11.0",
+    "leaflet": "^1.9.4",
+    "leaflet-draw": "^1.0.4",
     "next": "16.3.8",
     "payload": "3.90.2",
     "react": "19.2.8",
@@ -49,6 +51,9 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.17",
+    "@types/geojson": "^7946.0.16",
+    "@types/leaflet": "^1.9.23",
+    "@types/leaflet-draw": "^1.0.13",
     "@types/node": "22.19.1",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",

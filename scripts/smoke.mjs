@@ -20,7 +20,7 @@ check('Arabic pages are right-to-left', async () => {
 })
 check('Root redirects to a language', async () => {
   const r = await get('/')
-  if (![307, 308].includes(r.status) || !/\/(ar|en)$/.test(r.headers.get('location') || '')) throw new Error(`status ${r.status}`)
+  if (![307, 308].includes(r.status) || !/\/en$/.test(r.headers.get('location') || '')) throw new Error(`status ${r.status}`)
 })
 check('Unknown page is a 404', async () => {
   const r = await get('/en/this-page-does-not-exist-xyz')

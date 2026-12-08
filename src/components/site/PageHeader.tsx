@@ -19,8 +19,8 @@ export function PageHeader({
   children?: React.ReactNode
 }) {
   return (
-    <div className="on-dark bg-gradient-to-br from-brand-dark to-brand py-14 sm:py-20">
-      <div className="container-site">
+    <div className="page-header on-dark relative isolate overflow-hidden py-14 sm:py-20">
+      <div className="page-header-content container-site relative z-10">
         <nav aria-label="Breadcrumb" className="mb-4 text-sm text-white/75">
           <ol className="flex flex-wrap items-center gap-1.5">
             {crumbs.map((c, i) => (
@@ -39,7 +39,7 @@ export function PageHeader({
             ))}
           </ol>
         </nav>
-        <h1 className="max-w-4xl text-4xl text-white sm:text-5xl">{title}</h1>
+        <h1 className="page-header__title max-w-4xl text-4xl text-white sm:text-5xl">{title}</h1>
         {intro && <p className="mt-5 max-w-3xl text-lg text-white/85">{intro}</p>}
         {children}
       </div>

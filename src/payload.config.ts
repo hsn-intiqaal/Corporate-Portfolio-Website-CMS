@@ -21,6 +21,7 @@ import { Authors } from './collections/Authors'
 import { Documents } from './collections/Documents'
 import { LeadFiles } from './collections/LeadFiles'
 import { Leads } from './collections/Leads'
+import { Materials } from './collections/Materials'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { ProjectCategories } from './collections/ProjectCategories'
@@ -57,13 +58,13 @@ export default buildConfig({
     dateFormat: 'd MMM yyyy, HH:mm',
   },
   // The dashboard itself can be used in Arabic or English (each user picks in their account).
-  i18n: { supportedLanguages: { ar, en }, fallbackLanguage: 'ar' },
+  i18n: { supportedLanguages: { ar, en }, fallbackLanguage: 'en' },
   localization: {
     locales: [
       { label: 'العربية', code: 'ar', rtl: true },
       { label: 'English', code: 'en' },
     ],
-    defaultLocale: 'ar',
+    defaultLocale: 'en',
     fallback: true,
   },
   collections: [
@@ -78,6 +79,7 @@ export default buildConfig({
     Documents,
     Leads,
     LeadFiles,
+    Materials,
     Subscribers,
     Users,
     AuditLogs,

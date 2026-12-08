@@ -5,8 +5,8 @@ import { arabicFonts, colorPresets, fontSizeOptions, headingWeightOptions, latin
 // Custom colours start from the default palette so editors adjust them rather than starting blank.
 const colorDefaults: Record<string, string> = {
   ...themeDefaults,
-  primary: colorPresets.ocean.primary,
-  accent: colorPresets.ocean.accent,
+  primary: colorPresets.navy.primary,
+  accent: colorPresets.navy.accent,
   // primaryDark has no default on purpose: empty means "derive from the primary colour".
 }
 
@@ -18,7 +18,7 @@ const colorField = (name: string, label: string, description: string, validate =
   defaultValue: colorDefaults[name],
   admin: {
     width: '33%',
-    placeholder: '#0b5ea8',
+    placeholder: '#171615',
     description,
     components: { afterInput: ['@/components/admin/ColorPicker#ColorPicker'] },
     condition: (data) => data?.theme?.colorMode === 'custom',
@@ -54,7 +54,7 @@ export const designTab: Tab = {
               // Stored at the top level as "palette" for backwards compatibility.
               name: 'preset',
               type: 'select',
-              defaultValue: 'ocean',
+              defaultValue: 'navy',
               options: toOptions(colorPresets),
               admin: { condition: (data) => data?.theme?.colorMode !== 'custom' },
             },

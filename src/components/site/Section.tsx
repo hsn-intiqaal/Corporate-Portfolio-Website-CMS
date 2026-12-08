@@ -10,8 +10,8 @@ export type SectionSettings = {
 const bg = {
   white: 'bg-white',
   light: 'bg-soft',
-  primary: 'bg-brand text-white on-dark',
-  dark: 'bg-dark text-white on-dark',
+  primary: 'bg-brand text-white on-dark brand-surface',
+  dark: 'bg-dark text-white on-dark brand-surface',
   accent: 'bg-accent/10',
 }
 const pad = { compact: 'py-10 sm:py-12', normal: 'py-16 sm:py-20', spacious: 'py-20 sm:py-28' }
@@ -33,7 +33,7 @@ export function Section({
   return (
     <Tag
       id={settings?.anchor || undefined}
-      className={`${bg[settings?.background ?? 'white']} ${pad[settings?.spacing ?? 'normal']} ${className}`}
+      className={`${bg[settings?.background ?? 'white']} ${pad[settings?.spacing ?? 'normal']} motion-section ${className}`}
       {...rest}
     >
       {children}

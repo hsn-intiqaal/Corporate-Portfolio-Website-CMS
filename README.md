@@ -1,7 +1,7 @@
-# Corporate Portfolio Website & CMS
+# Liyan Building Website & CMS
 
-A bilingual (Arabic RTL / English LTR) corporate website with a secure content dashboard, built to the
-_Corporate Portfolio Website & CMS_ project proposal.
+A bilingual (English LTR / Arabic RTL) corporate portfolio website for Liyan Building in Qatar, with a secure
+content dashboard.
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Payload CMS 3 · PostgreSQL · Tailwind CSS 4
 
@@ -15,10 +15,11 @@ _Corporate Portfolio Website & CMS_ project proposal.
 
 **Public website** (`/ar/...` and `/en/...`)
 
-- Home, About, Services overview and detail pages, Projects overview (category filter) and detail pages, Contact,
+- Home, About, Services overview and detail pages, Projects overview (category filter) and detail pages, a Materials catalog,
+  Contact,
   Request a quotation, legal pages, custom pages, branded 404
-- Full RTL layout for Arabic with mirrored navigation and direction-aware icons, IBM Plex Sans Arabic + Inter,
-  Western or Eastern Arabic numerals (setting), and a language switcher that keeps the visitor on the same page
+- Full RTL layout for Arabic with mirrored navigation and direction-aware icons, IBM Plex Sans Arabic + Montserrat,
+  English as the default language, Western or Eastern Arabic numerals (setting), and a language switcher that keeps the visitor on the same page
 - Pages are pre-rendered and cached, then refreshed on publish. Responsive WebP/AVIF images, lazy loading
 - SEO: per-language title, description and social image; canonical; hreflang (`ar`, `en`, `x-default`); XML sitemap
   with alternates; robots.txt (blocks staging); Open Graph / X cards; structured data (Organization or LocalBusiness,
@@ -45,7 +46,8 @@ _Corporate Portfolio Website & CMS_ project proposal.
 - Pages built from 18 section types (hero, text & image, service cards, project gallery, project highlight, statistics,
   testimonials, partners, FAQ, call to action, contact, rich text, latest articles, team, process steps, video,
   newsletter, brochure download): add, reorder, duplicate, hide, remove, with per-section background and spacing
-- Services (drag to order), Projects (gallery, categories, facts), Media library (required alt text, focal point, auto sizes)
+- Services (drag to order), Projects (gallery, categories, facts), Materials (marble, natural stone and granite catalog),
+  Media library (required alt text, focal point, auto sizes)
 - Header and footer menus, which only link to published pages
 - Branding and settings: logo, contacts, social, map, SEO defaults, translation rule, lead recipients
 - **Design from the dashboard** (Settings → Design): ready-made palettes or fully custom colours (primary, dark shade,
@@ -70,13 +72,20 @@ Requirements: Node.js 22.12+, pnpm 10, PostgreSQL 15+.
 
 ```bash
 pnpm install
-cp .env.example .env            # set DATABASE_URL and PAYLOAD_SECRET
-pnpm seed                       # demo content + admin@example.com / ChangeMe!2026 and editor@example.com
+cp .env.example .env            # set DATABASE_URL, PAYLOAD_SECRET, SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD
+pnpm seed                       # demo content + the admin account configured in .env
 pnpm dev                        # http://localhost:3000 (site) and http://localhost:3000/admin
 ```
 
+Use a unique, strong admin password. To seed an editor account, also set a separate `SEED_EDITOR_EMAIL` and
+`SEED_EDITOR_PASSWORD` in `.env`.
+
 `pnpm seed --force` wipes content and reseeds (refused when `NODE_ENV=production`).
-Demo content, names, figures and images are generated placeholders. Replace them with the client's approved content.
+The seed content and portfolio images are based on the supplied Liyan Building company profile and brochure. Running
+`pnpm seed` against a populated database adds missing brochure projects and material samples without replacing existing
+content. The unlabelled construction photos from the shared Drive are added as an unpublished project draft; confirm its
+project name, client, location and completion status before publishing. Review all published facts and contact details
+with the company before launch.
 
 In development the database schema is pushed automatically. Production uses migrations:
 
@@ -103,16 +112,16 @@ pnpm generate:importmap         # after adding admin components
 
 ```
 src/
-  app/(frontend)/[locale]/   public routes (home, [slug], services, projects, 404)
+  app/(frontend)/[locale]/   public routes (home, [slug], services, projects, materials, 404)
   app/(frontend)/next/       draft preview on / off
   app/(payload)/             Payload admin + REST API (generated structure)
   app/sitemap.ts, robots.ts  SEO files
-  proxy.ts                   adds the language prefix (cookie, then Accept-Language, then Arabic)
+  proxy.ts                   adds the language prefix (cookie, then Accept-Language, then English)
   blocks/                    section definitions (CMS side)
   components/sections/       section designs (website side)
   components/site/           header, footer, media, links, rich text, notices
   components/forms/          contact / quotation form
-  collections/, globals/     content model and access rules
+  collections/, globals/     content model and access rules, including the editable materials catalog
   hooks/                     revalidation, audit log, publish guard, slug redirects, lead email
   lib/                       data loading, SEO, lead handling and validation, texts, formatting
   theme/                     design options, colour/contrast helpers, theme CSS, self-hosted fonts

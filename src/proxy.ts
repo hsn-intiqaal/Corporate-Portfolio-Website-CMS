@@ -3,7 +3,7 @@ import { defaultLocale, isLocale } from './i18n/config'
 
 /**
  * Sends visitors without a language prefix to /ar/... or /en/...: their saved choice first,
- * then their browser language, then the site default (Arabic).
+ * then their browser language, then the site default (English).
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl

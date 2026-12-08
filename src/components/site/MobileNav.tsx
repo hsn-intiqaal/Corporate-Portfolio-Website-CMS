@@ -45,24 +45,27 @@ export function MobileNav({
         <Icon name={open ? 'close' : 'menu'} className="size-6" />
       </button>
       {open && (
-        <nav id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-white px-4 py-6">
+        <nav
+          id="mobile-menu"
+          className="mobile-menu on-dark fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-accent/30 px-4 py-6 text-white"
+        >
           <ul className="space-y-1">
             {items.map((item) => (
               <li key={item.href + item.label}>
                 <Link
                   href={item.href}
-                  className="block rounded-lg px-3 py-3 text-lg font-medium hover:bg-soft"
+                  className="block rounded-lg px-3 py-3 text-lg font-medium text-white hover:bg-white/10"
                   target={item.newTab ? '_blank' : undefined}
                 >
                   {item.label}
                 </Link>
                 {item.children && item.children.length > 0 && (
-                  <ul className="ms-4 border-s border-line ps-2">
+                  <ul className="ms-4 border-s border-white/15 ps-2">
                     {item.children.map((c) => (
                       <li key={c.href + c.label}>
                         <Link
                           href={c.href}
-                          className="block rounded-lg px-3 py-2 text-muted hover:bg-soft"
+                          className="block rounded-lg px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white"
                           target={c.newTab ? '_blank' : undefined}
                         >
                           {c.label}
@@ -75,7 +78,7 @@ export function MobileNav({
             ))}
           </ul>
           {cta && (
-            <Link href={cta.href} className="btn btn-primary mt-6 w-full">
+            <Link href={cta.href} className="btn btn-light mt-6 w-full">
               {cta.label}
             </Link>
           )}

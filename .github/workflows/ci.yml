@@ -46,6 +46,9 @@ jobs:
             exit 1
           fi
       - run: pnpm seed
+        env:
+          SEED_ADMIN_EMAIL: ci-admin@example.invalid
+          SEED_ADMIN_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ci-only
       - run: pnpm build
       - name: Smoke test
         run: |

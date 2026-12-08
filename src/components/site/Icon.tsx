@@ -110,12 +110,20 @@ export function Icon({ name, className = 'size-5', title }: { name?: string | nu
 }
 
 export function SocialIcon({ platform, className = 'size-5' }: { platform: string; className?: string }) {
+  if (platform.toLowerCase() === 'instagram') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className} aria-hidden>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+
   const icons: Record<string, string> = {
     linkedin:
       'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z',
     x: 'M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z',
-    instagram:
-      'M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z',
     facebook: 'M14 8V6c0-.9.2-1.4 1.6-1.4H18V1.2C17.6 1.1 16.3 1 14.8 1 11.6 1 9.9 2.9 9.9 6.4V8H7v3.6h2.9V23H14V11.6h3.2l.5-3.6z',
     youtube:
       'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z',
@@ -124,7 +132,7 @@ export function SocialIcon({ platform, className = 'size-5' }: { platform: strin
     snapchat:
       'M12 2c3 0 5.4 2.3 5.4 5.4v2.4c.5.2 1.2 0 1.7-.2.5-.2 1.1.3.8.9-.4.8-1.8 1.2-2.4 1.5.4 1.9 2 3.7 3.9 4.3.4.1.5.6.2.9-.6.6-1.8.8-2.6.9-.2.5-.2 1.2-.9 1.2-.8 0-1.6-.4-2.6 0-1.1.4-1.8 1.8-3.5 1.8s-2.4-1.4-3.5-1.8c-1-.4-1.8 0-2.6 0-.7 0-.7-.7-.9-1.2-.8-.1-2-.3-2.6-.9-.3-.3-.2-.8.2-.9 1.9-.6 3.5-2.4 3.9-4.3-.6-.3-2-.7-2.4-1.5-.3-.6.3-1.1.8-.9.5.2 1.2.4 1.7.2V7.4C6.6 4.3 9 2 12 2z',
   }
-  const d = icons[platform]
+  const d = icons[platform.toLowerCase()]
   if (!d) return null
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>

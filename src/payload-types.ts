@@ -78,6 +78,7 @@ export interface Config {
     documents: Document;
     leads: Lead;
     'lead-files': LeadFile;
+    materials: Material;
     subscribers: Subscriber;
     users: User;
     'audit-logs': AuditLog;
@@ -101,6 +102,7 @@ export interface Config {
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     'lead-files': LeadFilesSelect<false> | LeadFilesSelect<true>;
+    materials: MaterialsSelect<false> | MaterialsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
@@ -1401,6 +1403,34 @@ export interface LeadFile {
   focalY?: number | null;
 }
 /**
+ * Manage the marble, natural stone and granite catalog shown on the website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "materials".
+ */
+export interface Material {
+  id: number;
+  _order?: string | null;
+  title: string;
+  category: 'marble' | 'stone' | 'granite';
+  /**
+   * Material sample image shown on the catalog page.
+   */
+  image: number | Media;
+  description?: string | null;
+  /**
+   * Show in "featured" sections on the homepage.
+   */
+  featured?: boolean | null;
+  /**
+   * Hidden items are removed from the website and sitemap but kept here.
+   */
+  archived?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers".
  */
@@ -1630,6 +1660,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'lead-files';
         value: number | LeadFile;
+      } | null)
+    | ({
+        relationTo: 'materials';
+        value: number | Material;
       } | null)
     | ({
         relationTo: 'subscribers';
@@ -2536,6 +2570,22 @@ export interface LeadFilesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "materials_select".
+ */
+export interface MaterialsSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  category?: T;
+  image?: T;
+  description?: T;
+  featured?: T;
+  archived?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers_select".
  */
 export interface SubscribersSelect<T extends boolean = true> {
@@ -2936,6 +2986,18 @@ export interface Setting {
    * Google Maps → Share → Embed a map → copy only the src="…" URL.
    */
   mapEmbedUrl?: string | null;
+  /**
+   * Draw and save the service boundaries. The map appears on the homepage, contact page and footer.
+   */
+  serviceAreas?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   social?:
     | {
         platform: 'linkedin' | 'x' | 'instagram' | 'facebook' | 'youtube' | 'tiktok' | 'snapchat';
@@ -3081,6 +3143,26 @@ export interface SiteTextsGeneral {
   /**
    * Leave empty to use the default.
    */
+  materials?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  materialsIntro?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  marbleCollection?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  stoneCollection?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  graniteCollection?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
   requestQuote?: string | null;
   /**
    * Leave empty to use the default.
@@ -3189,6 +3271,22 @@ export interface SiteTextsContent {
    * Leave empty to use the default.
    */
   location?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  serviceAreasTitle?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  serviceAreasIntro?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  mapLoading?: string | null;
+  /**
+   * Leave empty to use the default.
+   */
+  mapLoadError?: string | null;
   /**
    * Leave empty to use the default.
    */
@@ -3660,6 +3758,7 @@ export interface SettingsSelect<T extends boolean = true> {
   address?: T;
   workingHours?: T;
   mapEmbedUrl?: T;
+  serviceAreas?: T;
   social?:
     | T
     | {
@@ -3734,6 +3833,11 @@ export interface SiteTextsGeneralSelect<T extends boolean = true> {
   home?: T;
   services?: T;
   projects?: T;
+  materials?: T;
+  materialsIntro?: T;
+  marbleCollection?: T;
+  stoneCollection?: T;
+  graniteCollection?: T;
   requestQuote?: T;
   contactUs?: T;
   viewAll?: T;
@@ -3768,6 +3872,10 @@ export interface SiteTextsContentSelect<T extends boolean = true> {
   viewProject?: T;
   allProjects?: T;
   location?: T;
+  serviceAreasTitle?: T;
+  serviceAreasIntro?: T;
+  mapLoading?: T;
+  mapLoadError?: T;
   date?: T;
   client?: T;
   category?: T;
@@ -3915,6 +4023,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'articles';
           value: number | Article;
+        } | null)
+      | ({
+          relationTo: 'materials';
+          value: number | Material;
         } | null);
     global?: string | null;
     user?: {

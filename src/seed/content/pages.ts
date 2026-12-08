@@ -1,29 +1,36 @@
-/** Homepage and About page sections (placeholder content). */
+/** Homepage and About page sections for Liyan Building. */
 import { settings, t } from '../helpers'
 import { doc, p, ul } from '../richtext'
 
-const quoteBtn = { type: 'custom', url: '/request-a-quote', label: t('اطلب عرض سعر', 'Request a quotation'), appearance: 'primary' }
+const quoteBtn = { type: 'custom', url: '/request-a-quote', label: t('اطلب عرض سعر', 'Request a quote'), appearance: 'primary' }
 
-export const homePage = (m: { heroImg: number; aboutImg: number; partnerLogos: number[] }) => ({
+const companyStats = () => [
+  { value: 20, suffix: '+', icon: 'calendar', label: t('عامًا في قطر', 'Years in Qatar') },
+  { value: 100, suffix: '+', icon: 'building', label: t('قصر وفيلا وتجهيز', 'Palaces, villas & fit-outs') },
+  { value: 45, suffix: '+', icon: 'shield', label: t('شهادة إتمام', 'Completion certificates') },
+  { value: 33, icon: 'star', label: t('نوعًا من الحجر والرخام', 'Stone & marble types') },
+]
+
+export const homePage = (m: { heroImg: number; aboutImg: number }) => ({
   _status: 'published',
   slug: 'home',
   title: t('الرئيسية', 'Home'),
   meta: {
     keyword: t('مقاولات', 'contracting'),
     image: m.heroImg,
-    title: t('شركة النموذج | حلول هندسية ومقاولات', 'Example Company | Engineering & Contracting'),
+    title: t('ليان للمباني | المقاولات والحجر في قطر', 'Liyan Building | Contracting & Stone in Qatar'),
     description: t(
-      'نصمم وننفذ مشاريع عالية الجودة في المملكة. اطلب عرض سعر اليوم.',
-      'We design and deliver high-quality projects. Request a quotation today.',
+      'مقاولات عامة تسليم مفتاح، وقصور وفلل فاخرة، وتصنيع وتركيب الرخام والحجر الطبيعي في قطر.',
+      'Turnkey contracting, luxury palaces and villas, and natural stone and marble fabrication in Qatar.',
     ),
   },
   layout: [
     {
       blockType: 'hero',
-      headline: t('نبني مشاريع تدوم', 'We build projects that last'),
+      headline: t('نبني المعالم، ونصوغ الحجر', 'Building landmarks. Crafting stone.'),
       subheading: t(
-        'خبرة في التصميم والتنفيذ والصيانة، بجودة والتزام في كل مرحلة.',
-        'Design, construction and maintenance expertise, with quality and commitment at every stage.',
+        'مقاولات عامة وأعمال حجر ورخام متخصصة، من الهيكل حتى التشطيب.',
+        'General contracting and specialist stonework, from core and shell to final fit-out.',
       ),
       backgroundImage: m.heroImg,
       buttons: [
@@ -37,18 +44,13 @@ export const homePage = (m: { heroImg: number; aboutImg: number; partnerLogos: n
     },
     {
       blockType: 'stats',
-      items: [
-        { value: 15, suffix: '+', icon: 'calendar', label: t('سنوات من الخبرة', 'Years of experience') },
-        { value: 250, suffix: '+', icon: 'building', label: t('مشروع منجز', 'Completed projects') },
-        { value: 98, suffix: '%', icon: 'star', label: t('رضا العملاء', 'Client satisfaction') },
-        { value: 60, icon: 'users', label: t('مهندس وفني', 'Engineers & technicians') },
-      ],
+      items: companyStats(),
       settings: settings({ background: 'light', spacing: 'compact' }),
     },
     {
       blockType: 'serviceCards',
       title: t('خدماتنا', 'Our services'),
-      intro: t('حلول متكاملة من الفكرة حتى التسليم.', 'Complete solutions from concept to handover.'),
+      intro: t('من المقاولات العامة إلى التصنيع والتركيب المتخصص.', 'From general contracting to specialist fabrication and installation.'),
       mode: 'all',
       columns: '3',
       showExcerpt: true,
@@ -57,16 +59,18 @@ export const homePage = (m: { heroImg: number; aboutImg: number; partnerLogos: n
     },
     {
       blockType: 'textImage',
-      eyebrow: t('لماذا نحن', 'Why choose us'),
-      title: t('شريك موثوق لمشروعك', 'A trusted partner for your project'),
+      eyebrow: t('عن ليان', 'About Liyan'),
+      title: t('مقاولات عامة وحرفية حجرية تحت سقف واحد', 'Contracting and stone craftsmanship under one roof'),
       content: t(
         doc(
-          p('نعمل بفريق متخصص وإجراءات جودة واضحة لضمان نتائج تفوق التوقعات.'),
-          ul(['التزام بالمواعيد', 'شفافية في التكاليف', 'دعم بعد التسليم']),
+          p('تجمع ليان للمباني بين المقاولات العامة ومصنع الحجر والرخام لتنفيذ القصور والفلل والمراكز الطبية ومشاريع الضيافة في قطر.'),
+          ul(['أعمال العظم والهيكل والتسليم المفتاح', 'مصنع داخلي لتقنيات CNC وWaterjet', 'ضبط الجودة وفق QCS 2014']),
         ),
         doc(
-          p('A specialist team and clear quality procedures ensure results that exceed expectations.'),
-          ul(['On-time delivery', 'Transparent costs', 'After-handover support']),
+          p(
+            'Liyan Building combines general contracting with an in-house stone and marble factory to deliver palaces, villas, medical centres and hospitality projects across Qatar.',
+          ),
+          ul(['Core, shell and turnkey construction', 'In-house CNC and Waterjet fabrication', 'Quality control aligned with QCS 2014']),
         ),
       ),
       image: m.aboutImg,
@@ -87,67 +91,30 @@ export const homePage = (m: { heroImg: number; aboutImg: number; partnerLogos: n
     {
       blockType: 'process',
       title: t('كيف نعمل', 'How we work'),
-      intro: t('أربع خطوات واضحة من أول تواصل حتى التسليم.', 'Four clear steps from first contact to handover.'),
+      intro: t('من مراجعة المخططات إلى التنفيذ والتسليم.', 'From drawing review through execution and handover.'),
       steps: [
         {
-          title: t('الاستشارة', 'Consultation'),
-          text: t('نستمع لاحتياجاتك ونزور الموقع.', 'We listen to your needs and visit the site.'),
+          title: t('مراجعة المخططات', 'Drawing review'),
+          text: t('نراجع المخططات ونحدد متطلبات المشروع.', 'We review the drawings and project requirements.'),
           icon: 'users',
         },
         {
-          title: t('التصميم والعرض', 'Design & proposal'),
-          text: t('نقدم تصميماً وعرض سعر مفصلاً.', 'We deliver a design and a detailed quotation.'),
+          title: t('العينات والعرض', 'Samples & proposal'),
+          text: t('نقدم عينات المواد وعرضًا مناسبًا لنطاق العمل.', 'We provide material samples and a proposal for the agreed scope.'),
           icon: 'tools',
         },
         {
           title: t('التنفيذ', 'Delivery'),
-          text: t('فريقنا ينفذ مع تقارير دورية.', 'Our team builds, with regular reports.'),
+          text: t('تنفيذ ومتابعة أعمال المقاولات والحجر والرخام.', 'Construction, stone and marble work with project follow-up.'),
           icon: 'building',
         },
         {
-          title: t('التسليم والدعم', 'Handover & support'),
-          text: t('تسليم مع ضمان ودعم بعد التسليم.', 'Handover with warranty and after-care.'),
+          title: t('الفحص والتسليم', 'Inspection & handover'),
+          text: t('فحوصات الجودة والتسليم وفق متطلبات المشروع.', 'Quality checks and handover against project requirements.'),
           icon: 'shield',
         },
       ],
       settings: settings({ background: 'light' }),
-    },
-    {
-      blockType: 'latestArticles',
-      title: t('أحدث المقالات', 'Latest articles'),
-      mode: 'latest',
-      limit: 3,
-      showViewAll: true,
-      settings: settings(),
-    },
-    {
-      blockType: 'testimonials',
-      title: t('ماذا يقول عملاؤنا', 'What our clients say'),
-      items: [
-        {
-          quote: t('تجربة احترافية من البداية للنهاية. نص تجريبي.', 'A professional experience from start to finish. Placeholder quote.'),
-          name: t('عميل', 'Client'),
-          role: t('مالك فيلا', 'Villa owner'),
-        },
-        {
-          quote: t('التزام بالجدول ونتيجة ممتازة. نص تجريبي.', 'On schedule with an excellent result. Placeholder quote.'),
-          name: t('عميل', 'Client'),
-          role: t('مدير مرافق', 'Facilities manager'),
-        },
-        {
-          quote: t('فريق متعاون وسريع الاستجابة. نص تجريبي.', 'A cooperative, responsive team. Placeholder quote.'),
-          name: t('عميل', 'Client'),
-          role: t('مطور عقاري', 'Property developer'),
-        },
-      ],
-      settings: settings({ background: 'light' }),
-    },
-    {
-      blockType: 'partners',
-      title: t('شركاؤنا', 'Our partners'),
-      greyscale: true,
-      logos: m.partnerLogos.map((id, i) => ({ logo: id, name: `Partner ${i + 1}` })),
-      settings: settings({ spacing: 'compact' }),
     },
     {
       blockType: 'faq',
@@ -155,24 +122,36 @@ export const homePage = (m: { heroImg: number; aboutImg: number; partnerLogos: n
       structuredData: true,
       items: [
         {
-          question: t('كم يستغرق إعداد عرض السعر؟', 'How long does a quotation take?'),
-          answer: t('عادةً خلال ٣ أيام عمل بعد استلام التفاصيل.', 'Usually within 3 working days of receiving the details.'),
+          question: t('ما أنواع المشاريع التي تنفذها ليان؟', 'What types of projects does Liyan deliver?'),
+          answer: t(
+            'تشمل أعمالنا القصور والفلل والمراكز الطبية ومشاريع الضيافة والتجهيز الفندقي.',
+            'Our portfolio includes palaces, villas, medical centres, hospitality projects and hotel fit-outs.',
+          ),
         },
         {
-          question: t('هل تقدمون ضماناً على الأعمال؟', 'Do you offer a warranty?'),
-          answer: t('نعم، نقدم ضماناً على جميع الأعمال المنفذة.', 'Yes, all completed work is covered by a warranty.'),
+          question: t('هل لديكم مصنع لتصنيع الحجر؟', 'Do you have an in-house stone fabrication facility?'),
+          answer: t(
+            'نعم، يضم مصنعنا تقنيات CNC وWaterjet لقص وتصنيع الحجر والرخام.',
+            'Yes. Our factory uses CNC and Waterjet technology to cut and fabricate stone and marble.',
+          ),
         },
         {
-          question: t('ما المناطق التي تخدمونها؟', 'Which areas do you serve?'),
-          answer: t('نخدم جميع مناطق المملكة.', 'We serve all regions of the Kingdom.'),
+          question: t('ما معايير الجودة التي تتبعونها؟', 'Which quality standards do you follow?'),
+          answer: t(
+            'تذكر خطة الجودة في ملف الشركة الالتزام بكود البناء القطري QCS 2014 وإجراءات الفحص والاعتماد.',
+            'The company profile describes quality procedures aligned with Qatar Construction Specifications (QCS 2014), including inspection and approval steps.',
+          ),
         },
       ],
       settings: settings(),
     },
     {
       blockType: 'cta',
-      headline: t('جاهز لبدء مشروعك؟', 'Ready to start your project?'),
-      text: t('أخبرنا عن مشروعك وسنعود إليك بعرض مناسب.', 'Tell us about your project and we will come back with a tailored proposal.'),
+      headline: t('جاهز لمناقشة مشروعك؟', 'Ready to discuss your project?'),
+      text: t(
+        'أرسل المخططات ومتطلبات المشروع لمراجعتها مع فريقنا الهندسي.',
+        'Send your drawings and project requirements for review by our engineering team.',
+      ),
       button: { ...quoteBtn, appearance: 'primary' },
       showWhatsApp: true,
       settings: settings({ background: 'primary' }),
@@ -180,14 +159,14 @@ export const homePage = (m: { heroImg: number; aboutImg: number; partnerLogos: n
   ],
 })
 
-export const aboutPage = (m: { heroImg: number; aboutImg: number; authorImg1: number; authorImg2: number; brochureDoc: number }) => ({
+export const aboutPage = (m: { heroImg: number; aboutImg: number }) => ({
   _status: 'published',
   slug: 'about',
   meta: {
-    title: t('من نحن | شركة النموذج للمقاولات', 'About us | Example Contracting Company'),
+    title: t('من نحن | ليان للمباني', 'About Liyan Building'),
     description: t(
-      'تعرّف على قصة شركة النموذج وقيمنا وفريق القيادة وخبرتنا في التصميم والتنفيذ والصيانة منذ عام 2010.',
-      'Discover the story of Example Company, our values, our leadership team and our design, construction and maintenance expertise since 2010.',
+      'تعرّف على خبرة ليان للمباني في المقاولات العامة وتصنيع وتركيب الحجر والرخام في قطر.',
+      'Learn about Liyan Building’s general contracting and stone and marble fabrication work in Qatar.',
     ),
     image: m.aboutImg,
   },
@@ -196,7 +175,10 @@ export const aboutPage = (m: { heroImg: number; aboutImg: number; authorImg1: nu
     {
       blockType: 'hero',
       headline: t('من نحن', 'About us'),
-      subheading: t('قصة الشركة وقيمها.', 'Our story and values.'),
+      subheading: t(
+        'أكثر من عقدين من المقاولات والحرفية الحجرية في قطر.',
+        'Over two decades of contracting and stone craftsmanship in Qatar.',
+      ),
       backgroundImage: m.aboutImg,
       overlay: 'strong',
       alignment: 'start',
@@ -207,48 +189,38 @@ export const aboutPage = (m: { heroImg: number; aboutImg: number; authorImg1: nu
       blockType: 'textImage',
       title: t('قصتنا', 'Our story'),
       content: t(
-        doc(p('نص تجريبي عن تأسيس الشركة ومسيرتها. يُستبدل بالمحتوى المعتمد من العميل.')),
-        doc(p("Placeholder text about the company's founding and journey, to be replaced with approved content.")),
+        doc(
+          p(
+            'تجمع ليان للمباني بين المقاولات العامة ومصنعها الداخلي للحجر والرخام. وتنفذ الشركة مشاريع القصور والفلل والمراكز الطبية والضيافة، مع أعمال تبدأ من العظم والهيكل وتمتد إلى التشطيبات وتسليم المفتاح.',
+          ),
+          p(
+            'تشمل قدرات التصنيع تقنيات CNC وWaterjet، فيما توضح خطة الجودة والسلامة في ملف الشركة إجراءات متوافقة مع كود البناء القطري QCS 2014.',
+          ),
+        ),
+        doc(
+          p(
+            'Liyan Building brings general contracting together with an in-house stone and marble factory. The company delivers palace, villa, medical and hospitality projects, from core and shell works through finishes and turnkey handover.',
+          ),
+          p(
+            'Its fabrication capabilities include CNC and Waterjet technology. The company profile describes quality and safety procedures aligned with Qatar Construction Specifications (QCS 2014).',
+          ),
+        ),
       ),
       image: m.heroImg,
       imageSide: 'end',
-      settings: settings(),
+      settings: settings({ spacing: 'compact' }),
     },
     {
       blockType: 'stats',
-      title: t('قيمنا', 'Our values'),
-      items: [
-        { value: 100, suffix: '%', icon: 'shield', label: t('التزام بالسلامة', 'Safety commitment') },
-        { value: 24, suffix: '/7', icon: 'clock', label: t('دعم فني', 'Technical support') },
-        { value: 15, suffix: '+', icon: 'award', label: t('سنوات من الخبرة', 'Years of experience') },
-      ],
-      settings: settings({ background: 'light' }),
+      title: t('قدراتنا', 'Our capabilities'),
+      items: companyStats(),
+      settings: settings({ background: 'light', spacing: 'compact' }),
     },
     {
-      blockType: 'team',
-      title: t('فريق القيادة', 'Leadership team'),
-      members: [
-        { name: t('اسم العضو', 'Team member'), role: t('المدير العام', 'General Manager'), photo: m.authorImg1 },
-        { name: t('اسم العضو', 'Team member'), role: t('مدير المشاريع', 'Projects Director'), photo: m.authorImg2 },
-        { name: t('اسم العضو', 'Team member'), role: t('المدير الفني', 'Technical Director') },
-        { name: t('اسم العضو', 'Team member'), role: t('مدير المبيعات', 'Sales Manager') },
-      ],
-      settings: settings(),
+      blockType: 'cta',
+      headline: t('لنعمل معاً', "Let's work together"),
+      button: quoteBtn,
+      settings: settings({ background: 'dark', spacing: 'compact' }),
     },
-    {
-      blockType: 'video',
-      title: t('شاهد طريقة عملنا', 'See how we work'),
-      // Placeholder: "Big Buck Bunny" (Blender Foundation, CC BY). Replace with the client's own video.
-      url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-      poster: m.heroImg,
-      settings: settings({ background: 'light' }),
-    },
-    {
-      blockType: 'brochure',
-      title: t('حمّل الملف التعريفي', 'Download our company profile'),
-      document: m.brochureDoc,
-      settings: settings(),
-    },
-    { blockType: 'cta', headline: t('لنعمل معاً', "Let's work together"), button: quoteBtn, settings: settings({ background: 'dark' }) },
   ],
 })

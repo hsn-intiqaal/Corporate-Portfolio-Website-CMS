@@ -4,9 +4,9 @@ import { getTexts } from '@/lib/texts'
 import type { Locale } from '@/i18n/config'
 import { getHeader, getSettings } from '@/lib/data'
 import { resolveHref, type LinkData } from './CMSLink'
+import { BrandLockup } from './BrandLockup'
 import { Icon } from './Icon'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import { Media } from './Media'
 import { MobileNav, type NavItem } from './MobileNav'
 
 export async function Header({ locale }: { locale: Locale }) {
@@ -40,15 +40,9 @@ export async function Header({ locale }: { locale: Locale }) {
   return (
     // Solid background on purpose: a backdrop-filter would trap the fixed mobile menu inside the header.
     <header className={`${theme?.stickyHeader === false ? 'relative' : 'sticky top-0'} z-50 ${headerClass}`}>
-      <div className="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
-        <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2" aria-label={settings.siteName ?? t.home}>
-          {settings.logo && typeof settings.logo === 'object' ? (
-            <Media resource={settings.logo} imgClassName="h-9 w-auto lg:h-11" priority sizes="200px" alt={settings.siteName ?? ''} />
-          ) : (
-            <span className={`text-lg font-extrabold lg:text-xl ${style === 'light' ? 'text-brand-dark' : 'text-white'}`}>
-              {settings.siteName}
-            </span>
-          )}
+      <div className="container-site flex h-16 items-center justify-between gap-2 sm:gap-4 lg:h-20">
+        <Link href={`/${locale}`} className="flex min-w-0 shrink items-center" aria-label={settings.siteName ?? t.home}>
+          <BrandLockup logo={settings.logo} name={settings.siteName} tagline={settings.tagline} dark={style !== 'light'} />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -83,9 +77,9 @@ export async function Header({ locale }: { locale: Locale }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {theme?.showSearch !== false && (
-            <Link href={`/${locale}/search`} className="rounded-md p-2 hover:bg-black/5" aria-label={t.search}>
+            <Link href={`/${locale}/search`} className="rounded-md p-1.5 hover:bg-black/5 sm:p-2" aria-label={t.search}>
               <Icon name="search" className="size-5" />
             </Link>
           )}

@@ -30,7 +30,8 @@ export type LatinFont = keyof typeof latinFonts
 export const colorPresets = {
   ocean: { label: 'Ocean blue', primary: '#0b5ea8', primaryDark: '#083f73', accent: '#18a0c9' },
   teal: { label: 'Teal', primary: '#0f766e', primaryDark: '#0b4f4a', accent: '#14b8a6' },
-  navy: { label: 'Navy & gold', primary: '#1e3a5f', primaryDark: '#122540', accent: '#c9a227' },
+  // Keep the `navy` key so existing saved settings continue to resolve to the company palette.
+  navy: { label: 'Black & gold', primary: '#171615', primaryDark: '#0b0a09', accent: '#8b734b' },
   emerald: { label: 'Emerald', primary: '#047857', primaryDark: '#064e3b', accent: '#84cc16' },
   graphite: { label: 'Graphite & orange', primary: '#334155', primaryDark: '#1e293b', accent: '#f97316' },
   burgundy: { label: 'Burgundy', primary: '#8b1e3f', primaryDark: '#5c1429', accent: '#d4a373' },
@@ -54,11 +55,11 @@ export const fontSizeOptions = {
 
 export const headingWeightOptions = { '600': 'Semi-bold', '700': 'Bold', '800': 'Extra bold' } as const
 
-/** Defaults used when a setting is empty (match the original design). */
+/** Liyan brand defaults used when a design setting is empty. */
 export const themeDefaults = {
-  ink: '#0f172a',
-  muted: '#475569',
-  soft: '#f5f7fa',
-  background: '#ffffff',
-  dark: '#0f172a',
+  ink: '#211f1a',
+  muted: '#625b50',
+  soft: '#f5f1e8',
+  background: '#fffdfa',
+  dark: '#171615',
 } as const

@@ -2,7 +2,7 @@ import type { Locale } from '@/i18n/config'
 
 export type NumeralStyle = 'western' | 'eastern'
 
-const intlLocale = (locale: Locale, numerals: NumeralStyle) =>
+export const intlLocale = (locale: Locale, numerals: NumeralStyle) =>
   locale === 'ar' ? (numerals === 'eastern' ? 'ar-EG' : 'ar-u-nu-latn') : 'en-GB'
 
 export const formatNumber = (value: number, locale: Locale, numerals: NumeralStyle = 'western') =>

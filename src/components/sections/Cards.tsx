@@ -67,7 +67,7 @@ export function ProjectCard({
   const href = docPath('projects', project.slug, locale)
   const category = project.categories?.find((c) => typeof c === 'object')
   return (
-    <article className="group relative overflow-hidden rounded-2xl bg-dark text-white shadow-sm">
+    <article className="brand-surface group relative overflow-hidden rounded-2xl bg-dark text-white shadow-sm">
       <Media
         resource={project.coverImage}
         size="card"

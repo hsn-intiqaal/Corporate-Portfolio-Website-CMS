@@ -1,0 +1,41 @@
+# Local development: database + app only (no Caddy, no backup)
+# Usage: docker compose -f docker-compose.dev.yml --env-file .env up -d
+
+name: corporate-dev
+
+services:
+  db:
+    image: postgres:17.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cms
+      POSTGRES_USER: cms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cms}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U cms -d cms']
+      interval: 10s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - media-data:/app/media
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://cms:${POSTGRES_PASSWORD:-cms}@db:5432/cms
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      SITE_ENV: development
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  media-data:
