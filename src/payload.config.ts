@@ -43,9 +43,15 @@ const dirname = path.dirname(filename)
 const useS3 = Boolean(process.env.S3_BUCKET)
 const useSmtp = Boolean(process.env.SMTP_HOST)
 
+function requireSecret(): string {
+  const secret = process.env.PAYLOAD_SECRET || ''
+  if (!secret && process.env.NODE_ENV === 'production') throw new Error('PAYLOAD_SECRET is not set')
+  return secret
+}
+
 export default buildConfig({
   serverURL,
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret: requireSecret(),
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
@@ -112,7 +118,10 @@ export default buildConfig({
   // Scheduled publishing runs through the jobs queue. On a VPS it runs in-process; on Vercel a cron
   // calls /api/payload-jobs/run (see vercel.json).
   jobs: {
-    access: { run: ({ req }) => Boolean(req.user) || req.headers.get('authorization') === `Bearer ${process.env.CRON_SECRET}` },
+    access: {
+      run: ({ req }) =>
+        Boolean(req.user) || (Boolean(process.env.CRON_SECRET) && req.headers.get('authorization') === `Bearer ${process.env.CRON_SECRET}`),
+    },
     autoRun: process.env.VERCEL ? undefined : [{ cron: '* * * * *', queue: 'default', limit: 10 }],
     jobsCollectionOverrides: ({ defaultJobsCollection }) => ({
       ...defaultJobsCollection,
